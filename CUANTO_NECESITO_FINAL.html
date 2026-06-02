@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNPEF PRO — Cuánto Necesito Para El Final</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e28;
+    --bg4: #222636;
+    --accent: #6c63ff;
+    --accent2: #a89cff;
+    --accent-glow: rgba(108,99,255,0.18);
+    --green: #22d3a0;
+    --green-bg: rgba(34,211,160,0.12);
+    --yellow: #fbbf24;
+    --yellow-bg: rgba(251,191,36,0.12);
+    --red: #f87171;
+    --red-bg: rgba(248,113,113,0.12);
+    --text: #e8eaf0;
+    --text2: #9095a8;
+    --text3: #5a5f74;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  html { font-size: 16px; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: #fff;
+    box-shadow: 0 0 18px var(--accent-glow);
+  }
+  .logo-text { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--text3); font-weight: 400; }
+
+  .sidebar-nav { padding: 16px 12px; flex: 1; }
+  .nav-section { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); padding: 8px 10px 6px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: var(--radius-sm);
+    cursor: pointer; color: var(--text2); font-size: 14px;
+    transition: all 0.15s; margin-bottom: 2px; user-select: none;
+  }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active { background: var(--accent-glow); color: var(--accent2); font-weight: 500; }
+  .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .nav-badge {
+    margin-left: auto; background: var(--accent); color: #fff;
+    font-size: 10px; font-weight: 600; padding: 2px 7px;
+    border-radius: 20px; min-width: 20px; text-align: center;
+  }
+
+  .sidebar-footer { padding: 16px 12px; border-top: 1px solid var(--border); }
+  .user-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px; border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .user-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #a89cff);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px; color: #fff;
+  }
+  .user-name { font-size: 13px; font-weight: 500; }
+  .user-email { font-size: 11px; color: var(--text3); }
+
+  /* ─── MAIN ─── */
+  .main {
+    margin-left: 240px;
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    height: 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px;
+    position: sticky; top: 0;
+    background: rgba(13,15,20,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 50;
+  }
+  .topbar-title { font-size: 17px; font-weight: 600; }
+  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    padding: 8px 18px; border-radius: var(--radius-sm);
+    font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 18px var(--accent-glow); }
+  .btn-primary:hover { background: #7c74ff; }
+  .btn-ghost { background: var(--bg3); color: var(--text2); border: 1px solid var(--border2); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+  .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+  .btn-danger:hover { background: rgba(248,113,113,0.2); }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+  .btn-icon { width: 34px; height: 34px; padding: 0; display:flex; align-items:center; justify-content:center; border-radius: var(--radius-sm); }
+
+  .content { padding: 28px; flex: 1; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── STATS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px; margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-value { font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .stat-value.green { color: var(--green); }
+  .stat-value.yellow { color: var(--yellow); }
+  .stat-value.red { color: var(--red); }
+  .stat-value.accent { color: var(--accent2); }
+  .stat-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .card-title { font-size: 15px; font-weight: 600; }
+  .card-sub { font-size: 13px; color: var(--text3); margin-top: 2px; }
+
+  /* ─── MATERIAS ─── */
+  .materias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .materia-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .materia-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .materia-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+  .materia-name { font-size: 15px; font-weight: 600; }
+  .materia-profesor { font-size: 12px; color: var(--text3); margin-top: 3px; }
+  .materia-badge {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-gray { background: rgba(255,255,255,0.06); color: var(--text2); }
+  .badge-accent { background: var(--accent-glow); color: var(--accent2); }
+
+  .progress-bar-wrap { background: var(--bg4); border-radius: 4px; height: 5px; margin: 12px 0 8px; }
+  .progress-bar { height: 5px; border-radius: 4px; transition: width 0.4s ease; }
+  .bar-green { background: var(--green); }
+  .bar-yellow { background: var(--yellow); }
+  .bar-red { background: var(--red); }
+  .bar-accent { background: var(--accent); }
+
+  .materia-notas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .nota-chip {
+    background: var(--bg4); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 12px; font-family: 'JetBrains Mono', monospace;
+    color: var(--text2);
+  }
+  .nota-chip span { color: var(--text3); font-size: 10px; display: block; }
+  .materia-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .nota-final-display { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text2); }
+  .nota-necesaria { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; }
+
+  /* ─── FORMULARIO NOTAS ─── */
+  .nota-row {
+    display: grid; grid-template-columns: 1fr 90px 90px 34px;
+    gap: 10px; align-items: center; margin-bottom: 10px;
+  }
+  .nota-row input, .nota-row select {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 8px 12px;
+    font-family: 'Sora', sans-serif; font-size: 13px; color: var(--text);
+    outline: none; width: 100%;
+    transition: border-color 0.15s;
+  }
+  .nota-row input:focus, .nota-row select:focus { border-color: var(--accent); }
+  .nota-row input::placeholder { color: var(--text3); }
+  .del-btn {
+    width: 34px; height: 34px; border-radius: var(--radius-sm);
+    background: var(--red-bg); border: 1px solid rgba(248,113,113,0.2);
+    color: var(--red); cursor: pointer; display: flex;
+    align-items: center; justify-content: center; font-size: 16px;
+    transition: background 0.15s; flex-shrink: 0;
+  }
+  .del-btn:hover { background: rgba(248,113,113,0.22); }
+  .notas-header {
+    display: grid; grid-template-columns: 1fr 90px 90px 34px;
+    gap: 10px; margin-bottom: 8px;
+    font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 0 2px;
+  }
+
+  /* ─── RESULTADO ─── */
+  .resultado-box {
+    border-radius: var(--radius); padding: 20px 24px;
+    margin-top: 20px; display: none;
+    border: 1px solid;
+  }
+  .resultado-box.show { display: block; }
+  .resultado-box.ok { background: var(--green-bg); border-color: rgba(34,211,160,0.25); }
+  .resultado-box.warn { background: var(--yellow-bg); border-color: rgba(251,191,36,0.25); }
+  .resultado-box.bad { background: var(--red-bg); border-color: rgba(248,113,113,0.25); }
+  .resultado-box.done { background: var(--accent-glow); border-color: rgba(108,99,255,0.25); }
+  .resultado-emoji { font-size: 28px; margin-bottom: 8px; }
+  .resultado-titulo { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .resultado-texto { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .resultado-nota {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px; font-weight: 700; margin: 12px 0 4px;
+  }
+  .resultado-nota.green { color: var(--green); }
+  .resultado-nota.yellow { color: var(--yellow); }
+  .resultado-nota.red { color: var(--red); }
+  .resultado-nota.accent { color: var(--accent2); }
+
+  /* ─── CONFIG ROW ─── */
+  .config-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .config-field { flex: 1; min-width: 120px; }
+  .config-field label { display: block; font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+  .config-field input, .config-field select {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 8px 12px;
+    font-family: 'Sora', sans-serif; font-size: 14px; color: var(--text);
+    outline: none; width: 100%; transition: border-color 0.15s;
+  }
+  .config-field input:focus, .config-field select:focus { border-color: var(--accent); }
+
+  /* ─── HORARIO ─── */
+  .horario-grid {
+    display: grid;
+    grid-template-columns: 64px repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .horario-head {
+    background: var(--bg3); padding: 10px 8px;
+    font-size: 12px; font-weight: 600; color: var(--text3);
+    text-align: center; border-bottom: 1px solid var(--border);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .horario-time {
+    padding: 0 8px; height: 52px;
+    display: flex; align-items: center; justify-content: flex-end;
+    font-size: 11px; color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .horario-cell {
+    border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+    height: 52px; position: relative; cursor: pointer;
+    transition: background 0.12s;
+  }
+  .horario-cell:hover { background: var(--bg3); }
+  .horario-cell:last-child { border-right: none; }
+  .horario-block {
+    position: absolute; inset: 3px; border-radius: 6px;
+    display: flex; align-items: center; padding: 0 8px;
+    font-size: 11px; font-weight: 500; overflow: hidden;
+    cursor: pointer;
+  }
+  .horario-block-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .color-0 { background: rgba(108,99,255,0.25); color: var(--accent2); }
+  .color-1 { background: rgba(34,211,160,0.22); color: var(--green); }
+  .color-2 { background: rgba(251,191,36,0.22); color: var(--yellow); }
+  .color-3 { background: rgba(248,113,113,0.22); color: var(--red); }
+  .color-4 { background: rgba(99,172,255,0.22); color: #63acff; }
+
+  /* ─── CALENDARIO ─── */
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-head { text-align: center; font-size: 12px; color: var(--text3); padding: 8px 4px; font-weight: 500; }
+  .cal-day {
+    border-radius: var(--radius-sm); min-height: 64px; padding: 6px;
+    border: 1px solid transparent; cursor: pointer; transition: all 0.12s;
+    position: relative;
+  }
+  .cal-day:hover { border-color: var(--border2); background: var(--bg3); }
+  .cal-day.today { border-color: var(--accent); background: var(--accent-glow); }
+  .cal-day.other-month { opacity: 0.3; }
+  .cal-day-num { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .cal-day.today .cal-day-num { color: var(--accent2); font-weight: 600; }
+  .cal-event {
+    border-radius: 4px; padding: 2px 5px; font-size: 10px;
+    margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cal-nav { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .cal-nav-btn {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text2); font-size: 16px;
+    transition: all 0.12s;
+  }
+  .cal-nav-btn:hover { color: var(--text); border-color: var(--accent); }
+  .cal-month-title { font-size: 16px; font-weight: 600; flex: 1; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: none; align-items: center; justify-content: center;
+    z-index: 999; padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 16px; padding: 28px;
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .modal-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-family: 'Sora', sans-serif; font-size: 14px; color: var(--text);
+    outline: none; width: 100%; transition: border-color 0.15s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* ─── CALCULADORA DIRECTA ─── */
+  .calc-wrap { max-width: 640px; }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    text-align: center; padding: 60px 20px; color: var(--text3);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-title { font-size: 16px; font-weight: 500; color: var(--text2); margin-bottom: 8px; }
+  .empty-sub { font-size: 14px; }
+
+  /* ─── TAG ─── */
+  .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 12px 18px;
+    font-size: 13px; z-index: 9999; transform: translateY(80px);
+    opacity: 0; transition: all 0.25s; pointer-events: none;
+    box-shadow: var(--shadow);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: rgba(34,211,160,0.4); color: var(--green); }
+  .toast.error { border-color: rgba(248,113,113,0.4); color: var(--red); }
+
+  /* ─── MOBILE TOGGLE ─── */
+  .menu-toggle {
+    display: none; background: none; border: none;
+    color: var(--text); cursor: pointer; font-size: 22px; padding: 4px;
+  }
+  .overlay-close {
+    display: none; position: fixed; inset: 0; z-index: 90;
+    background: rgba(0,0,0,0.5);
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .menu-toggle { display: block; }
+    .overlay-close { display: block; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .nota-row { grid-template-columns: 1fr 70px 70px 34px; }
+    .content { padding: 16px; }
+    .horario-grid { grid-template-columns: 48px repeat(5, 1fr); overflow-x: auto; }
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .page.active { animation: fadeIn 0.2s ease; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(108,99,255,0.3)} 50%{box-shadow:0 0 0 8px rgba(108,99,255,0)} }
+  .logo-icon { animation: pulse 3s infinite; }
+
+  /* ─── DIVIDER ─── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ─── PORCENTAJE TOTAL ─── */
+  .pct-total {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg3); border-radius: var(--radius-sm);
+    padding: 10px 14px; margin-top: 8px; margin-bottom: 16px;
+    font-size: 13px; color: var(--text2);
+  }
+  .pct-total span { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; }
+  .pct-total span.ok { color: var(--green); }
+  .pct-total span.warn { color: var(--yellow); }
+
+  /* ─── TABS ─── */
+  .tabs { display: flex; gap: 4px; margin-bottom: 22px; background: var(--bg2); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--border); display: inline-flex; }
+  .tab { padding: 7px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; color: var(--text3); transition: all 0.15s; }
+  .tab.active { background: var(--bg4); color: var(--text); font-weight: 500; }
+  .tab:hover:not(.active) { color: var(--text2); }
+
+  /* ─── LINK ─── */
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  select option { background: var(--bg3); }
+/* ─── GRUPOS DE SEMESTRES (Mis Materias) ─── */
+  .semestre-group { margin-bottom: 24px; }
+  .semestre-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: var(--bg3);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    margin-bottom: 12px; cursor: pointer; user-select: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .semestre-header:hover { 
+    background: var(--bg4); border-color: var(--border2); 
+  }
+  .semestre-title { 
+    font-size: 14px; font-weight: 600; color: var(--text); 
+    text-transform: uppercase; letter-spacing: 0.05em; 
+  }
+  .semestre-count { 
+    font-size: 13px; color: var(--text3); margin-left: 6px; 
+    font-weight: 400; text-transform: none; 
+  }
+  .toggle-arrow { 
+    transition: transform 0.2s ease; color: var(--text2); 
+  }
+  .toggle-arrow.collapsed { 
+    transform: rotate(-90deg); 
+  }
+  .semestre-content {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 16px;
+  }
+  .semestre-content.collapsed { 
+    display: none; 
+  }
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Overlay (mobile) -->
+<div class="overlay-close" id="overlayClose" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">C</div>
+    <div>
+      <div class="logo-text">CNPEF PRO</div>
+      <div class="logo-sub">Cuánto necesito para el final</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">General</div>
+    <div class="nav-item active" onclick="goTo('dashboard', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Resumen
+    </div>
+    <div class="nav-item" onclick="goTo('materias', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Mis Materias
+      <span class="nav-badge" id="materiasCount">0</span>
+    </div>
+    <div class="nav-item" onclick="goTo('calculadora', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/></svg>
+      Calculadora
+    </div>
+
+    <div class="nav-item" onclick="goTo('semestres', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      Semestres
+    </div>
+
+    <div class="nav-section" style="margin-top:8px">Organización</div>
+    <div class="nav-item" onclick="goTo('horario', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+      Horario Semanal
+    </div>
+    <div class="nav-item" onclick="goTo('calendario', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendario
+      <span class="nav-badge" id="eventosCount" style="display:none">0</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="userAvatar">E</div>
+      <div>
+        <div class="user-name" id="userName">Estudiante</div>
+        <div class="user-email" id="userEmailDisplay">mi@correo.com</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbarTitle">Resumen</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" onclick="openPerfil()">⚙ Perfil</button>
+      <button class="btn btn-primary btn-sm" onclick="openNewMateria()">+ Nueva materia</button>
+    </div>
+  </header>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div class="page active content" id="page-dashboard">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Materias</div>
+        <div class="stat-value accent" id="statMaterias">0</div>
+        <div class="stat-sub">registradas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Aprobadas</div>
+        <div class="stat-value green" id="statAprobadas">0</div>
+        <div class="stat-sub">promedio ≥ mínimo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">En riesgo</div>
+        <div class="stat-value yellow" id="statRiesgo">0</div>
+        <div class="stat-sub">necesitas esforzarte</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Perdidas</div>
+        <div class="stat-value red" id="statPerdidas">0</div>
+        <div class="stat-sub">muy difícil recuperar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Promedio semestre</div>
+        <div class="stat-value accent" id="statPromSemestre">—</div>
+        <div class="stat-sub" id="statSemestreLabel">semestre actual</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Promedio global</div>
+        <div class="stat-value accent" id="statPromGlobal">—</div>
+        <div class="stat-sub">todos los semestres</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Mis Materias — Vista Rápida</div>
+          <div class="card-sub">Estado actual de todas tus materias</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="goToNav('materias')">Ver todas →</button>
+      </div>
+      <div id="dashMaterias">
+        <div class="empty-state">
+          <div class="empty-icon">📚</div>
+          <div class="empty-title">Sin materias aún</div>
+          <div class="empty-sub">Agrega tu primera materia para empezar a calcular.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Próximos Exámenes</div>
+      </div>
+      <div id="dashEventos">
+        <div class="empty-state" style="padding:30px 20px">
+          <div class="empty-icon">📅</div>
+          <div class="empty-sub">No tienes exámenes próximos. Agrégalos en el calendario.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MATERIAS ═══ -->
+  <div class="page content" id="page-materias">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Mis Materias</div>
+          <div class="card-sub">Gestiona tus materias y calificaciones</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openNewMateria()">+ Agregar</button>
+      </div>
+      <div class="materias-grid" id="materiasGrid">
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="empty-icon">📖</div>
+          <div class="empty-title">No tienes materias</div>
+          <div class="empty-sub">Crea tu primera materia con el botón de arriba.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CALCULADORA ═══ -->
+  <div class="page content" id="page-calculadora">
+    <div class="calc-wrap">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Calculadora Rápida</div>
+            <div class="card-sub">Calcula cuánto necesitas sin guardar datos</div>
+          </div>
+        </div>
+
+        <div class="config-row">
+          <div class="config-field">
+            <label>Nota mínima</label>
+            <input type="number" id="calcMin" value="0" step="0.1">
+          </div>
+          <div class="config-field">
+            <label>Nota máxima</label>
+            <input type="number" id="calcMax" value="5" step="0.1">
+          </div>
+          <div class="config-field">
+            <label>Para aprobar</label>
+            <input type="number" id="calcAprobacion" value="3" step="0.1">
+          </div>
+          <div class="config-field">
+            <label>Meta deseada</label>
+            <input type="number" id="calcMeta" value="3.5" step="0.1">
+          </div>
+        </div>
+
+        <div class="notas-header">
+          <div>Descripción</div>
+          <div>Nota</div>
+          <div>Porcentaje</div>
+          <div></div>
+        </div>
+
+        <div id="calcNotas"></div>
+
+        <div class="pct-total">
+          <div>Porcentaje ingresado:</div>
+          <span id="calcPctTotal" class="ok">0%</span>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" onclick="addCalcNota()" style="margin-bottom:16px">+ Agregar nota</button>
+
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="calcularRapido()">Calcular</button>
+          <button class="btn btn-ghost" onclick="resetCalc()">Limpiar</button>
+        </div>
+
+        <div class="resultado-box" id="calcResultado">
+          <div class="resultado-emoji" id="calcEmoji"></div>
+          <div class="resultado-titulo" id="calcTitulo"></div>
+          <div class="resultado-nota" id="calcNotaDisplay"></div>
+          <div class="resultado-texto" id="calcTexto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SEMESTRES ═══ -->
+  <div class="page content" id="page-semestres">
+    <div class="stats-grid" style="margin-bottom:24px" id="semStatsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Promedio global</div>
+        <div class="stat-value accent" id="semPromGlobal">—</div>
+        <div class="stat-sub">todos los semestres</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Semestres</div>
+        <div class="stat-value accent" id="semCount">0</div>
+        <div class="stat-sub">registrados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Materias totales</div>
+        <div class="stat-value accent" id="semMateriasTotales">0</div>
+        <div class="stat-sub">con nota final</div>
+      </div>
+    </div>
+    <div id="semestresLista"></div>
+  </div>
+
+  <!-- ═══ HORARIO ═══ -->
+  <div class="page content" id="page-horario">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Horario Semanal</div>
+          <div class="card-sub">Organiza tus clases por día y hora</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openNewBloque()">+ Agregar clase</button>
+      </div>
+      <div style="overflow-x:auto">
+        <div class="horario-grid" id="horarioGrid"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" id="horarioLeyenda"></div>
+    </div>
+  </div>
+
+  <!-- ═══ CALENDARIO ═══ -->
+  <div class="page content" id="page-calendario">
+    <div class="card">
+      <div class="card-header">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="cambiarMes(-1)">‹</button>
+          <div class="cal-month-title" id="calMonthTitle"></div>
+          <button class="cal-nav-btn" onclick="cambiarMes(1)">›</button>
+          <button class="btn btn-ghost btn-sm" onclick="irHoy()">Hoy</button>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openNewEvento()">+ Evento</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══ MODAL: NUEVA MATERIA ═══ -->
+<div class="modal-overlay" id="modalMateria">
+  <div class="modal">
+    <div class="modal-title" id="modalMateriaTitle">Nueva Materia</div>
+
+    <div class="config-row">
+      <div class="config-field">
+        <label>Nota mínima</label>
+        <input type="number" id="mMin" value="0" step="0.1">
+      </div>
+      <div class="config-field">
+        <label>Nota máxima</label>
+        <input type="number" id="mMax" value="5" step="0.1">
+      </div>
+      <div class="config-field">
+        <label>Para aprobar</label>
+        <input type="number" id="mAprobacion" value="3" step="0.1">
+      </div>
+      <div class="config-field">
+        <label>Meta deseada</label>
+        <input type="number" id="mMeta" value="3.5" step="0.1">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Nombre de la materia *</label>
+      <input type="text" id="mNombre" placeholder="Ej: Cálculo Diferencial">
+    </div>
+    <div class="form-group">
+      <label>Profesor / Docente</label>
+      <input type="text" id="mProfesor" placeholder="Nombre del profesor">
+    </div>
+    <div style="display:flex;gap:12px">
+      <div class="form-group" style="flex:2">
+        <label>Semestre</label>
+        <input type="text" id="mSemestre" placeholder="Ej: 2024-1 o Semestre 3">
+      </div>
+      <div class="form-group" style="flex:1">
+        <label>Créditos</label>
+        <input type="number" id="mCreditos" placeholder="3" min="1" max="20" step="1">
+      </div>
+    </div>
+    <div style="font-size:14px;font-weight:600;margin-bottom:12px;color:var(--text2)">Notas y Porcentajes</div>
+    <div class="notas-header">
+      <div>Descripción</div>
+      <div>Nota</div>
+      <div>%</div>
+      <div></div>
+    </div>
+    <div id="mNotas"></div>
+    <div class="pct-total">
+      <div>Porcentaje total:</div>
+      <span id="mPctTotal" class="ok">0%</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="addMNota()" style="margin-bottom:16px">+ Agregar nota</button>
+
+    <div class="resultado-box" id="mResultado">
+      <div class="resultado-emoji" id="mEmoji"></div>
+      <div class="resultado-titulo" id="mTitulo"></div>
+      <div class="resultado-nota" id="mNotaDisplay"></div>
+      <div class="resultado-texto" id="mTexto"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalMateria')">Cancelar</button>
+      <button class="btn btn-danger btn-sm" id="btnEliminarMateria" style="display:none" onclick="eliminarMateriaActual()">Eliminar</button>
+      <button class="btn btn-primary" onclick="guardarMateria()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: NUEVO BLOQUE HORARIO ═══ -->
+<div class="modal-overlay" id="modalBloque">
+  <div class="modal">
+    <div class="modal-title">Agregar Clase al Horario</div>
+    <div class="form-group">
+      <label>Materia</label>
+      <select id="bMateria"><option value="">-- Selecciona --</option></select>
+    </div>
+    <div class="config-row">
+      <div class="config-field">
+        <label>Día</label>
+        <select id="bDia">
+          <option value="0">Lunes</option>
+          <option value="1">Martes</option>
+          <option value="2">Miércoles</option>
+          <option value="3">Jueves</option>
+          <option value="4">Viernes</option>
+        </select>
+      </div>
+      <div class="config-field">
+        <label>Hora inicio</label>
+        <select id="bHoraInicio"></select>
+      </div>
+      <div class="config-field">
+        <label>Hora fin</label>
+        <select id="bHoraFin"></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalBloque')">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarBloque()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: NUEVO EVENTO ═══ -->
+<div class="modal-overlay" id="modalEvento">
+  <div class="modal">
+    <div class="modal-title" id="modalEventoTitle">Nuevo Evento</div>
+    <div class="form-group">
+      <label>Título *</label>
+      <input type="text" id="eTitulo" placeholder="Ej: Parcial de Cálculo">
+    </div>
+    <div class="config-row">
+      <div class="config-field">
+        <label>Fecha</label>
+        <input type="date" id="eFecha">
+      </div>
+      <div class="config-field">
+        <label>Tipo</label>
+        <select id="eTipo">
+          <option value="examen">Examen / Parcial</option>
+          <option value="tarea">Tarea / Entrega</option>
+          <option value="quizz">Quizz</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Materia relacionada</label>
+      <select id="eMateria"><option value="">-- Ninguna --</option></select>
+    </div>
+    <div class="form-group">
+      <label>Notas</label>
+      <textarea id="eNotas" placeholder="Temas a estudiar, recordatorios..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalEvento')">Cancelar</button>
+      <button class="btn btn-danger btn-sm" id="btnEliminarEvento" style="display:none" onclick="eliminarEventoActual()">Eliminar</button>
+      <button class="btn btn-primary" onclick="guardarEvento()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: PERFIL ═══ -->
+<div class="modal-overlay" id="modalPerfil">
+  <div class="modal">
+    <div class="modal-title">Mi Perfil</div>
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" id="pNombre" placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label>Correo</label>
+      <input type="email" id="pEmail" placeholder="tu@correo.com">
+    </div>
+    <hr class="divider">
+    <div style="font-size:13px;color:var(--text3);margin-bottom:8px">Configuración por defecto de notas</div>
+    <div class="config-row">
+      <div class="config-field">
+        <label>Nota mínima</label>
+        <input type="number" id="pMin" value="0" step="0.1">
+      </div>
+      <div class="config-field">
+        <label>Nota máxima</label>
+        <input type="number" id="pMax" value="5" step="0.1">
+      </div>
+      <div class="config-field">
+        <label>Para aprobar</label>
+        <input type="number" id="pAprobacion" value="3" step="0.1">
+      </div>
+    </div>
+    <hr class="divider">
+    <button class="btn btn-danger btn-sm" onclick="borrarTodo()" style="width:100%;margin-bottom:4px">⚠ Borrar todos los datos</button>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalPerfil')">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarPerfil()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────── ESTADO ───────────────────────
+let state = loadState();
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('cnpef_pro');
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return {
+    perfil: { nombre: 'Estudiante', email: 'mi@correo.com', min: 0, max: 5, aprobacion: 3 },
+    materias: [],
+    bloques: [],
+    eventos: [],
+    nextId: 1
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem('cnpef_pro', JSON.stringify(state)); } catch(e) {}
+}
+
+function uid() { return state.nextId++; }
+
+// ─────────────────────── NAVEGACIÓN ───────────────────────
+const pageNames = {
+  dashboard: 'Resumen',
+  materias: 'Mis Materias',
+  calculadora: 'Calculadora',
+  semestres: 'Semestres & Promedios',
+  horario: 'Horario Semanal',
+  calendario: 'Calendario'
+};
+
+function goTo(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('topbarTitle').textContent = pageNames[page] || '';
+  renderPage(page);
+  closeSidebar();
+}
+
+function goToNav(page) {
+  const items = document.querySelectorAll('.nav-item');
+  const names = ['dashboard','materias','calculadora','semestres','horario','calendario'];
+  items.forEach((item, i) => {
+    if (names[i] === page) goTo(page, item);
+  });
+}
+
+function renderPage(page) {
+  if (page === 'dashboard') renderDashboard();
+  else if (page === 'materias') renderMaterias();
+  else if (page === 'calculadora') renderCalcNotas();
+  else if (page === 'semestres') renderSemestres();
+  else if (page === 'horario') renderHorario();
+  else if (page === 'calendario') renderCalendario();
+}
+
+// ─────────────────────── LÓGICA NOTAS ───────────────────────
+function calcNecesaria(notas, config) {
+  const min = parseFloat(config.min) || 0;
+  const max = parseFloat(config.max) || 5;
+  const aprobacion = parseFloat(config.aprobacion) || 3;
+  const meta = parseFloat(config.meta) || aprobacion;
+
+  let sumaNotas = 0, sumaPct = 0;
+  for (const n of notas) {
+    const nota = parseFloat(n.nota);
+    const pct = parseFloat(n.pct);
+    if (!isNaN(nota) && !isNaN(pct) && pct > 0) {
+      sumaNotas += nota * pct;
+      sumaPct += pct;
+    }
+  }
+  const pctRestante = 100 - sumaPct;
+  if (pctRestante <= 0) {
+    const promedio = sumaNotas / 100;
+    return { tipo: 'done', promedio, necesaria: null, pctRestante: 0 };
+  }
+  const necesaria = (meta * 100 - sumaNotas) / pctRestante;
+  const promedio = sumaPct > 0 ? sumaNotas / sumaPct : null;
+  return { tipo: necesaria > max ? 'bad' : necesaria <= min ? 'corona' : necesaria <= aprobacion ? 'ok' : 'warn', necesaria, promedio, pctRestante };
+}
+
+function getStatus(r, config) {
+  const max = parseFloat(config.max) || 5;
+  if (r.tipo === 'done') {
+    const prom = +r.promedio.toFixed(2);
+    return { cls: prom >= parseFloat(config.aprobacion) ? 'ok' : 'bad', emoji: prom >= parseFloat(config.aprobacion) ? '🎉' : '😔', titulo: 'Ya terminaste', texto: `Tu nota final es ${prom}`, notaStr: String(prom), colorNota: prom >= parseFloat(config.aprobacion) ? 'green' : 'red' };
+  }
+  if (r.tipo === 'corona') return { cls: 'ok', emoji: '🏆', titulo: '¡Ya coronaste!', texto: `No necesitas sacar nota para el final. ¡Pero esfuérzate para dejarla alta!`, notaStr: r.necesaria !== null ? r.necesaria.toFixed(2) : '0', colorNota: 'green' };
+  if (r.tipo === 'ok') return { cls: 'ok', emoji: '😊', titulo: '¡Vas muy bien!', texto: `Te falta sacar ${r.necesaria.toFixed(2)} en el ${r.pctRestante.toFixed(0)}% restante. ¡No te descuides!`, notaStr: r.necesaria.toFixed(2), colorNota: 'green' };
+  if (r.tipo === 'warn') return { cls: 'warn', emoji: '😬', titulo: 'Aún puedes', texto: `Te falta sacar ${r.necesaria.toFixed(2)} en el ${r.pctRestante.toFixed(0)}% restante. ¡Pon todo el empeño!`, notaStr: r.necesaria.toFixed(2), colorNota: 'yellow' };
+  return { cls: 'bad', emoji: '😰', titulo: 'Jumm... complicado', texto: `Necesitarías sacar ${r.necesaria.toFixed(2)} de ${max} en el ${r.pctRestante.toFixed(0)}% restante. El próximo semestre es el tuyo.`, notaStr: r.necesaria.toFixed(2), colorNota: 'red' };
+}
+
+// ─────────────────────── HELPERS SEMESTRE ───────────────────────
+function getPromedioMateria(m) {
+  const r = calcNecesaria(m.notas, m.config);
+  if (r.tipo === 'done') return r.promedio;
+  if (r.promedio !== null) return r.promedio;
+  return null;
+}
+
+function getSemestresAgrupados() {
+  const map = {};
+  state.materias.forEach(m => {
+    const sem = (m.semestre || '').trim() || 'Sin semestre';
+    if (!map[sem]) map[sem] = [];
+    map[sem].push(m);
+  });
+  return map;
+}
+
+// Promedio ponderado por créditos; si ninguna tiene créditos → promedio simple
+function promedioSemestre(materias) {
+  const conNota = materias.filter(m => getPromedioMateria(m) !== null);
+  if (!conNota.length) return null;
+  const totalCreditos = conNota.reduce((s, m) => s + (parseFloat(m.creditos) || 0), 0);
+  if (totalCreditos === 0) {
+    // sin créditos: promedio simple
+    return conNota.reduce((s, m) => s + getPromedioMateria(m), 0) / conNota.length;
+  }
+  return conNota.reduce((s, m) => {
+    const cred = parseFloat(m.creditos) || 0;
+    return s + getPromedioMateria(m) * cred;
+  }, 0) / totalCreditos;
+}
+
+function promedioGlobal() {
+  const conNota = state.materias.filter(m => getPromedioMateria(m) !== null);
+  if (!conNota.length) return null;
+  const totalCreditos = conNota.reduce((s, m) => s + (parseFloat(m.creditos) || 0), 0);
+  if (totalCreditos === 0) {
+    return conNota.reduce((s, m) => s + getPromedioMateria(m), 0) / conNota.length;
+  }
+  return conNota.reduce((s, m) => {
+    const cred = parseFloat(m.creditos) || 0;
+    return s + getPromedioMateria(m) * cred;
+  }, 0) / totalCreditos;
+}
+
+function creditosSemestre(materias) {
+  return materias.reduce((s, m) => s + (parseFloat(m.creditos) || 0), 0);
+}
+
+function semestreActual() {
+  const map = getSemestresAgrupados();
+  const keys = Object.keys(map).filter(k => k !== 'Sin semestre');
+  if (!keys.length) return null;
+  keys.sort();
+  return keys[keys.length - 1];
+}
+
+// ─────────────────────── DASHBOARD ───────────────────────
+function renderDashboard() {
+  const { materias, eventos } = state;
+  document.getElementById('statMaterias').textContent = materias.length;
+  document.getElementById('materiasCount').textContent = materias.length;
+
+  let aprobadas = 0, riesgo = 0, perdidas = 0;
+  materias.forEach(m => {
+    const r = calcNecesaria(m.notas, m.config);
+    if (r.tipo === 'done') { if (r.promedio >= parseFloat(m.config.aprobacion)) aprobadas++; else perdidas++; }
+    else if (r.tipo === 'corona' || r.tipo === 'ok') aprobadas++;
+    else if (r.tipo === 'warn') riesgo++;
+    else perdidas++;
+  });
+  document.getElementById('statAprobadas').textContent = aprobadas;
+  document.getElementById('statRiesgo').textContent = riesgo;
+  document.getElementById('statPerdidas').textContent = perdidas;
+
+  // Promedios
+  const pg = promedioGlobal();
+  document.getElementById('statPromGlobal').textContent = pg !== null ? pg.toFixed(2) : '—';
+  const semAct = semestreActual();
+  if (semAct) {
+    const map = getSemestresAgrupados();
+    const ps = promedioSemestre(map[semAct]);
+    document.getElementById('statPromSemestre').textContent = ps !== null ? ps.toFixed(2) : '—';
+    document.getElementById('statSemestreLabel').textContent = semAct;
+  } else {
+    document.getElementById('statPromSemestre').textContent = '—';
+    document.getElementById('statSemestreLabel').textContent = 'semestre actual';
+  }
+
+  // Materias resumen
+  const cont = document.getElementById('dashMaterias');
+  if (!materias.length) {
+    cont.innerHTML = `<div class="empty-state"><div class="empty-icon">📚</div><div class="empty-title">Sin materias aún</div><div class="empty-sub">Agrega tu primera materia para empezar.</div></div>`;
+  } else {
+    cont.innerHTML = '<div class="materias-grid">' + materias.map(m => materiaCardHTML(m)).join('') + '</div>';
+  }
+
+  // Eventos próximos
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const proximos = eventos.filter(e => {
+    const d = new Date(e.fecha + 'T00:00:00');
+    return d >= hoy;
+  }).sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 5);
+  const eCont = document.getElementById('dashEventos');
+  if (!proximos.length) {
+    eCont.innerHTML = `<div class="empty-state" style="padding:30px 20px"><div class="empty-icon">📅</div><div class="empty-sub">No tienes exámenes próximos.</div></div>`;
+  } else {
+    eCont.innerHTML = proximos.map(e => {
+      const d = new Date(e.fecha + 'T00:00:00');
+      const dias = Math.ceil((d - hoy) / 86400000);
+      const tipoColor = { examen: 'red', tarea: 'yellow', quizz: 'accent', otro: 'green' }[e.tipo] || 'accent';
+      const tipoLabel = { examen: 'Examen', tarea: 'Tarea', quizz: 'Quizz', otro: 'Otro' }[e.tipo] || e.tipo;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="abrirEvento(${e.id})">
+        <div>
+          <div style="font-size:14px;font-weight:500">${e.titulo}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">${e.materiaName || ''} · ${d.toLocaleDateString('es-CO', {weekday:'short',day:'numeric',month:'short'})}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="materia-badge badge-${tipoColor}">${tipoLabel}</span>
+          <span style="font-size:12px;color:var(--text3)">${dias === 0 ? '¡Hoy!' : dias === 1 ? 'Mañana' : 'en ' + dias + 'd'}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Eventos badge
+  const eCount = document.getElementById('eventosCount');
+  if (proximos.length > 0) { eCount.style.display = ''; eCount.textContent = proximos.length; }
+  else { eCount.style.display = 'none'; }
+}
+
+// ─────────────────────── MATERIAS ───────────────────────
+function materiaCardHTML(m) {
+  const r = calcNecesaria(m.notas, m.config);
+  const s = getStatus(r, m.config);
+  const pct = r.pctRestante !== undefined ? (100 - r.pctRestante) : 100;
+  const barCls = { ok: 'bar-green', warn: 'bar-yellow', bad: 'bar-red', corona: 'bar-green', done: 'bar-accent' }[r.tipo] || 'bar-accent';
+  const badgeCls = { ok: 'badge-green', warn: 'badge-yellow', bad: 'badge-red', corona: 'badge-green', done: 'badge-accent' }[r.tipo] || 'badge-gray';
+  const notasHTML = m.notas.filter(n => n.nota !== '' && n.pct !== '').slice(0,4).map(n =>
+    `<div class="nota-chip">${n.desc || 'Nota'}<span>${parseFloat(n.nota).toFixed(1)} · ${n.pct}%</span></div>`
+  ).join('');
+  return `<div class="materia-card" onclick="editarMateria(${m.id})">
+    <div class="materia-header">
+      <div>
+        <div class="materia-nombre">${m.nombre}</div>
+        <div class="materia-profesor">${m.semestre ? '📅 ' + m.semestre + (m.creditos ? ' · ' + m.creditos + ' cr.' : '') + (m.profesor ? ' · ' + m.profesor : '') : (m.creditos ? m.creditos + ' cr.' + (m.profesor ? ' · ' + m.profesor : '') : (m.profesor || 'Sin profesor'))}</div>
+      </div>
+      <span class="materia-badge ${badgeCls}">${s.emoji} ${s.titulo}</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar ${barCls}" style="width:${Math.min(pct,100)}%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3)">
+      <span>${pct.toFixed(0)}% ingresado</span>
+      <span>${r.pctRestante > 0 ? r.pctRestante.toFixed(0) + '% restante' : 'Completado'}</span>
+    </div>
+    <div class="materia-notas">${notasHTML}</div>
+    <div class="materia-footer">
+      <span class="nota-final-display">Necesitas en el final:</span>
+      <span class="nota-necesaria ${r.tipo === 'bad' ? 'red' : r.tipo === 'warn' ? 'yellow' : 'green'}" style="color:var(--${r.tipo==='bad'?'red':r.tipo==='warn'?'yellow':'green'})">
+        ${r.tipo === 'done' ? r.promedio.toFixed(2) + ' (final)' : r.tipo === 'corona' ? '¡Ya ganaste!' : r.necesaria !== null ? r.necesaria.toFixed(2) : '—'}
+      </span>
+    </div>
+  </div>`;
+}
+
+
+function renderMaterias() {
+  const container = document.getElementById('materiasGrid');
+
+  // Si no hay materias, mostramos el estado vacío y restauramos el grid
+  if (!state.materias.length) {
+    container.style.display = 'grid';
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📖</div><div class="empty-title">No tienes materias</div><div class="empty-sub">Crea tu primera materia con el botón de arriba.</div></div>`;
+    return;
+  }
+
+  // Cambiamos el display del contenedor padre a block para que los grupos se apilen hacia abajo
+  container.style.display = 'block'; 
+  
+  // Usamos la función que ya tenías para agrupar
+  const map = getSemestresAgrupados();
+  
+  // Ordenamos los semestres (mandamos "Sin semestre" al final)
+  const semestres = Object.keys(map).sort((a, b) => {
+    if (a === 'Sin semestre') return 1;
+    if (b === 'Sin semestre') return -1;
+    return a.localeCompare(b);
+  });
+
+  let html = '';
+  
+  semestres.forEach((sem, index) => {
+    const mats = map[sem];
+    const semId = `sem-group-${index}`;
+
+    html += `
+      <div class="semestre-group">
+        <div class="semestre-header" onclick="toggleSemestre('${semId}')">
+          <div>
+            <span class="semestre-title">${sem}</span>
+            <span class="semestre-count">(${mats.length} materia${mats.length > 1 ? 's' : ''})</span>
+          </div>
+          <svg class="toggle-arrow collapsed" id="arrow-${semId}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="semestre-content collapsed" id="${semId}">
+          ${mats.map(m => materiaCardHTML(m)).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+// Nueva función para ocultar/mostrar las materias de un semestre
+function toggleSemestre(id) {
+  const content = document.getElementById(id);
+  const arrow = document.getElementById('arrow-' + id);
+  content.classList.toggle('collapsed');
+  arrow.classList.toggle('collapsed');
+}
+// ─────────────────────── MODAL MATERIA ───────────────────────
+let editingMateriaId = null;
+let mNotasData = [];
+
+function openNewMateria() {
+  editingMateriaId = null;
+  mNotasData = [{ desc: '', nota: '', pct: '' }];
+  document.getElementById('modalMateriaTitle').textContent = 'Nueva Materia';
+  document.getElementById('mNombre').value = '';
+  document.getElementById('mProfesor').value = '';
+  document.getElementById('mSemestre').value = '';
+  document.getElementById('mCreditos').value = '';
+  document.getElementById('mMin').value = state.perfil.min;
+  document.getElementById('mMax').value = state.perfil.max;
+  document.getElementById('mAprobacion').value = state.perfil.aprobacion;
+  document.getElementById('mMeta').value = state.perfil.aprobacion;
+  document.getElementById('btnEliminarMateria').style.display = 'none';
+  document.getElementById('mResultado').className = 'resultado-box';
+  renderMNotas();
+  openModal('modalMateria');
+}
+
+function editarMateria(id) {
+  const m = state.materias.find(x => x.id === id);
+  if (!m) return;
+  editingMateriaId = id;
+  mNotasData = m.notas.map(n => ({...n}));
+  if (!mNotasData.length) mNotasData.push({ desc: '', nota: '', pct: '' });
+  document.getElementById('modalMateriaTitle').textContent = 'Editar Materia';
+  document.getElementById('mNombre').value = m.nombre;
+  document.getElementById('mProfesor').value = m.profesor || '';
+  document.getElementById('mSemestre').value = m.semestre || '';
+  document.getElementById('mCreditos').value = m.creditos || '';
+  document.getElementById('mMin').value = m.config.min;
+  document.getElementById('mMax').value = m.config.max;
+  document.getElementById('mAprobacion').value = m.config.aprobacion;
+  document.getElementById('mMeta').value = m.config.meta;
+  document.getElementById('btnEliminarMateria').style.display = '';
+  renderMNotas();
+  actualizarMResultado();
+  openModal('modalMateria');
+}
+
+function renderMNotas() {
+  const cont = document.getElementById('mNotas');
+  cont.innerHTML = mNotasData.map((n, i) => `
+    <div class="nota-row">
+      <input type="text" placeholder="Ej: Parcial 1" value="${n.desc}" oninput="mNotasData[${i}].desc=this.value">
+      <input type="number" placeholder="3.5" value="${n.nota}" step="0.1" oninput="mNotasData[${i}].nota=this.value;actualizarMResultado()">
+      <input type="number" placeholder="30" value="${n.pct}" step="1" min="0" max="100" oninput="mNotasData[${i}].pct=this.value;actualizarMResultado()">
+      <button class="del-btn" onclick="delMNota(${i})">×</button>
+    </div>
+  `).join('');
+  actualizarPctTotal('mNotas', 'mPctTotal');
+}
+
+function addMNota() { mNotasData.push({ desc: '', nota: '', pct: '' }); renderMNotas(); }
+function delMNota(i) { mNotasData.splice(i, 1); if (!mNotasData.length) mNotasData.push({desc:'',nota:'',pct:''}); renderMNotas(); actualizarMResultado(); }
+
+function actualizarMResultado() {
+  actualizarPctTotal('mNotas', 'mPctTotal');
+  const config = { min: document.getElementById('mMin').value, max: document.getElementById('mMax').value, aprobacion: document.getElementById('mAprobacion').value, meta: document.getElementById('mMeta').value };
+  const notas = mNotasData.filter(n => n.nota !== '' && n.pct !== '');
+  if (!notas.length) { document.getElementById('mResultado').className = 'resultado-box'; return; }
+  const r = calcNecesaria(notas, config);
+  const s = getStatus(r, config);
+  const box = document.getElementById('mResultado');
+  box.className = `resultado-box show ${s.cls}`;
+  document.getElementById('mEmoji').textContent = s.emoji;
+  document.getElementById('mTitulo').textContent = s.titulo;
+  const nd = document.getElementById('mNotaDisplay');
+  nd.textContent = r.tipo === 'done' ? r.promedio.toFixed(2) : r.tipo === 'corona' ? '¡Ganaste!' : r.necesaria !== null ? r.necesaria.toFixed(2) : '';
+  nd.className = `resultado-nota ${s.colorNota}`;
+  document.getElementById('mTexto').textContent = s.texto;
+}
+
+function guardarMateria() {
+  const nombre = document.getElementById('mNombre').value.trim();
+  if (!nombre) { toast('El nombre es obligatorio', 'error'); return; }
+  const config = { min: parseFloat(document.getElementById('mMin').value)||0, max: parseFloat(document.getElementById('mMax').value)||5, aprobacion: parseFloat(document.getElementById('mAprobacion').value)||3, meta: parseFloat(document.getElementById('mMeta').value)||3 };
+  const notas = mNotasData.filter(n => n.nota !== '' || n.desc !== '');
+  const semestre = document.getElementById('mSemestre').value.trim();
+  const creditos = parseFloat(document.getElementById('mCreditos').value) || 0;
+  if (editingMateriaId !== null) {
+    const m = state.materias.find(x => x.id === editingMateriaId);
+    if (m) { m.nombre = nombre; m.profesor = document.getElementById('mProfesor').value.trim(); m.semestre = semestre; m.creditos = creditos; m.config = config; m.notas = notas; }
+  } else {
+    state.materias.push({ id: uid(), nombre, profesor: document.getElementById('mProfesor').value.trim(), semestre, creditos, config, notas });
+  }
+  saveState();
+  closeModal('modalMateria');
+  renderPage(currentPage());
+  toast('Materia guardada', 'success');
+}
+
+function eliminarMateriaActual() {
+  if (!confirm('¿Eliminar esta materia?')) return;
+  state.materias = state.materias.filter(m => m.id !== editingMateriaId);
+  saveState();
+  closeModal('modalMateria');
+  renderPage(currentPage());
+  toast('Materia eliminada', 'success');
+}
+
+function currentPage() {
+  const active = document.querySelector('.page.active');
+  return active ? active.id.replace('page-', '') : 'dashboard';
+}
+
+// ─────────────────────── CALCULADORA ───────────────────────
+let calcNotasData = [{ desc: '', nota: '', pct: '' }];
+
+function renderCalcNotas() {
+  const cont = document.getElementById('calcNotas');
+  cont.innerHTML = calcNotasData.map((n, i) => `
+    <div class="nota-row">
+      <input type="text" placeholder="Ej: Parcial 1" value="${n.desc}" oninput="calcNotasData[${i}].desc=this.value">
+      <input type="number" placeholder="3.5" value="${n.nota}" step="0.1" oninput="calcNotasData[${i}].nota=this.value">
+      <input type="number" placeholder="30" value="${n.pct}" step="1" min="0" max="100" oninput="calcNotasData[${i}].pct=this.value;actualizarPctTotal('calcNotas','calcPctTotal')">
+      <button class="del-btn" onclick="delCalcNota(${i})">×</button>
+    </div>
+  `).join('');
+  actualizarPctTotal('calcNotas', 'calcPctTotal');
+}
+
+function addCalcNota() { calcNotasData.push({desc:'',nota:'',pct:''}); renderCalcNotas(); }
+function delCalcNota(i) { calcNotasData.splice(i,1); if(!calcNotasData.length) calcNotasData.push({desc:'',nota:'',pct:''}); renderCalcNotas(); }
+function resetCalc() { calcNotasData = [{desc:'',nota:'',pct:''}]; renderCalcNotas(); document.getElementById('calcResultado').className='resultado-box'; }
+
+function calcularRapido() {
+  const config = { min: document.getElementById('calcMin').value, max: document.getElementById('calcMax').value, aprobacion: document.getElementById('calcAprobacion').value, meta: document.getElementById('calcMeta').value };
+  const notas = calcNotasData.filter(n => n.nota !== '' && n.pct !== '');
+  if (!notas.length) { toast('Ingresa al menos una nota', 'error'); return; }
+  const r = calcNecesaria(notas, config);
+  const s = getStatus(r, config);
+  const box = document.getElementById('calcResultado');
+  box.className = `resultado-box show ${s.cls}`;
+  document.getElementById('calcEmoji').textContent = s.emoji;
+  document.getElementById('calcTitulo').textContent = s.titulo;
+  const nd = document.getElementById('calcNotaDisplay');
+  nd.textContent = r.tipo === 'done' ? r.promedio.toFixed(2) : r.tipo === 'corona' ? '¡Ganaste!' : r.necesaria !== null ? r.necesaria.toFixed(2) : '';
+  nd.className = `resultado-nota ${s.colorNota}`;
+  document.getElementById('calcTexto').textContent = s.texto;
+}
+
+function actualizarPctTotal(_, spanId) {
+  const notas = spanId === 'calcPctTotal' ? calcNotasData : mNotasData;
+  const total = notas.reduce((s, n) => s + (parseFloat(n.pct) || 0), 0);
+  const span = document.getElementById(spanId);
+  span.textContent = total.toFixed(0) + '%';
+  span.className = total > 100 ? 'warn' : total === 100 ? 'ok' : '';
+}
+
+// ─────────────────────── SEMESTRES ───────────────────────
+function renderSemestres() {
+  const map = getSemestresAgrupados();
+  const keys = Object.keys(map).sort();
+  const pg = promedioGlobal();
+  const totalConNota = state.materias.filter(m => getPromedioMateria(m) !== null).length;
+
+  document.getElementById('semPromGlobal').textContent = pg !== null ? pg.toFixed(2) : '—';
+  document.getElementById('semCount').textContent = keys.filter(k => k !== 'Sin semestre').length;
+  document.getElementById('semMateriasTotales').textContent = totalConNota;
+
+  const lista = document.getElementById('semestresLista');
+  if (!state.materias.length) {
+    lista.innerHTML = `<div class="empty-state"><div class="empty-icon">🎓</div><div class="empty-title">Sin materias registradas</div><div class="empty-sub">Agrega materias y asígnales un semestre para ver tus promedios aquí.</div></div>`;
+    return;
+  }
+
+  lista.innerHTML = keys.map(sem => {
+    const mats = map[sem];
+    const prom = promedioSemestre(mats);
+    const promColor = prom === null ? 'var(--text3)' : prom >= 3 ? 'var(--green)' : prom >= 2 ? 'var(--yellow)' : 'var(--red)';
+    const totalCred = creditosSemestre(mats);
+    const usaCreditos = totalCred > 0;
+    const aprobadas = mats.filter(m => {
+      const r = calcNecesaria(m.notas, m.config);
+      if (r.tipo === 'done') return r.promedio >= parseFloat(m.config.aprobacion);
+      return r.tipo === 'corona' || r.tipo === 'ok';
+    }).length;
+
+    const filas = mats.map(m => {
+      const pm = getPromedioMateria(m);
+      const r = calcNecesaria(m.notas, m.config);
+      const s = getStatus(r, m.config);
+      const badgeCls = s.cls==='ok' ? 'badge-green' : s.cls==='warn' ? 'badge-yellow' : 'badge-red';
+      const colNota = r.tipo==='done' ? (r.promedio >= parseFloat(m.config.aprobacion) ? 'var(--green)' : 'var(--red)') : r.tipo==='bad' ? 'var(--red)' : r.tipo==='warn' ? 'var(--yellow)' : 'var(--green)';
+      const cred = parseFloat(m.creditos) || 0;
+      return `<tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:10px 0;font-size:14px;font-weight:500">${m.nombre}</td>
+        <td style="padding:10px;font-size:13px;color:var(--text3)">${m.profesor || '—'}</td>
+        ${usaCreditos ? `<td style="padding:10px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent2)">${cred > 0 ? cred : '—'}</td>` : ''}
+        <td style="padding:10px;text-align:center">
+          <span class="materia-badge ${badgeCls}">${s.emoji} ${s.titulo}</span>
+        </td>
+        <td style="padding:10px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;color:${colNota}">${pm !== null ? pm.toFixed(2) : '—'}</td>
+      </tr>`;
+    }).join('');
+
+    const thCreditos = usaCreditos ? `<th style="text-align:center;font-size:11px;color:var(--text3);font-weight:500;padding:6px 10px;text-transform:uppercase;letter-spacing:.06em">Créditos</th>` : '';
+    const promLabel = usaCreditos ? `Promedio ponderado (${totalCred} créditos)` : 'Promedio del semestre';
+
+    return `<div class="card" style="margin-bottom:20px">
+      <div class="card-header" style="flex-wrap:wrap;gap:12px">
+        <div>
+          <div class="card-title" style="font-size:18px">${sem}</div>
+          <div class="card-sub">${mats.length} materia${mats.length!==1?'s':''} · ${aprobadas} aprobada${aprobadas!==1?'s':''}${usaCreditos ? ' · ' + totalCred + ' créditos' : ''}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">${promLabel}</div>
+          <div style="font-size:32px;font-weight:700;font-family:'JetBrains Mono',monospace;color:${promColor}">${prom !== null ? prom.toFixed(2) : '—'}</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border2)">
+              <th style="text-align:left;font-size:11px;color:var(--text3);font-weight:500;padding:6px 0;text-transform:uppercase;letter-spacing:.06em">Materia</th>
+              <th style="text-align:left;font-size:11px;color:var(--text3);font-weight:500;padding:6px 10px;text-transform:uppercase;letter-spacing:.06em">Profesor</th>
+              ${thCreditos}
+              <th style="text-align:center;font-size:11px;color:var(--text3);font-weight:500;padding:6px 10px;text-transform:uppercase;letter-spacing:.06em">Estado</th>
+              <th style="text-align:right;font-size:11px;color:var(--text3);font-weight:500;padding:6px 0;text-transform:uppercase;letter-spacing:.06em">Nota</th>
+            </tr>
+          </thead>
+          <tbody>${filas}</tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <div style="font-size:12px;color:var(--text3)">${usaCreditos ? '⚖️ Ponderado por créditos · ' : ''}${mats.filter(m=>getPromedioMateria(m)!==null).length} de ${mats.length} materias con notas</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></div>
+          <span style="font-size:11px;color:var(--text3)">Aprobadas</span>
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;margin-left:6px"></div>
+          <span style="font-size:11px;color:var(--text3)">En riesgo</span>
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;margin-left:6px"></div>
+          <span style="font-size:11px;color:var(--text3)">Perdidas</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Resumen global al final
+  if (keys.filter(k=>k!=='Sin semestre').length > 1 && pg !== null) {
+    const promColor = pg >= 3 ? 'var(--green)' : pg >= 2 ? 'var(--yellow)' : 'var(--red)';
+    const totalCredGlobal = state.materias.filter(m=>getPromedioMateria(m)!==null).reduce((s,m)=>s+(parseFloat(m.creditos)||0),0);
+    const usaCredGlobal = totalCredGlobal > 0;
+    lista.innerHTML += `<div class="card" style="border-color:var(--accent);background:var(--accent-glow)">
+      <div class="card-header">
+        <div>
+          <div class="card-title" style="color:var(--accent2)">🎓 Promedio Acumulado Global</div>
+          <div class="card-sub">${usaCredGlobal ? 'Ponderado por créditos · ' + totalCredGlobal + ' créditos totales' : 'Promedio simple de todas las materias con notas'}</div>
+        </div>
+        <div style="font-size:42px;font-weight:700;font-family:'JetBrains Mono',monospace;color:${promColor}">${pg.toFixed(2)}</div>
+      </div>
+    </div>`;
+  }
+}
+
+// ─────────────────────── HORARIO ───────────────────────
+const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+const HORAS = Array.from({length: 14}, (_, i) => `${(i+7).toString().padStart(2,'0')}:00`);
+
+function renderHorario() {
+  const grid = document.getElementById('horarioGrid');
+  const leyenda = document.getElementById('horarioLeyenda');
+  let html = '<div class="horario-head"></div>';
+  DIAS.forEach(d => html += `<div class="horario-head">${d}</div>`);
+
+  // Build color map
+  const colorMap = {};
+  state.materias.forEach((m, i) => { colorMap[m.id] = i % 5; });
+
+  HORAS.forEach((h, hi) => {
+    html += `<div class="horario-time">${h}</div>`;
+    DIAS.forEach((_, di) => {
+      const bloque = state.bloques.find(b => b.dia == di && b.horaInicio === h);
+      const ocupado = state.bloques.find(b => b.dia == di && b.horaInicio !== h && b.horaFin > h && b.horaInicio < h);
+      if (bloque) {
+        const m = state.materias.find(x => x.id == bloque.materiaId);
+        html += `<div class="horario-cell" onclick="eliminarBloque(${bloque.id})"><div class="horario-block color-${colorMap[bloque.materiaId] ?? 0}"><span class="horario-block-text">${m ? m.nombre : 'Materia'}</span></div></div>`;
+      } else if (!ocupado) {
+        html += `<div class="horario-cell" onclick="openNewBloqueAt(${di},'${h}')"></div>`;
+      } else {
+        html += `<div class="horario-cell"></div>`;
+      }
+    });
+  });
+  grid.innerHTML = html;
+
+  // Leyenda
+  leyenda.innerHTML = state.materias.map((m, i) =>
+    `<span class="materia-badge color-${i%5}" style="padding:4px 12px;border-radius:20px">${m.nombre}</span>`
+  ).join('');
+}
+
+let bAt = { dia: 0, hora: '07:00' };
+function openNewBloqueAt(dia, hora) {
+  bAt = { dia, hora };
+  openNewBloque();
+}
+
+function openNewBloque() {
+  // Populate materia select
+  const sel = document.getElementById('bMateria');
+  sel.innerHTML = '<option value="">-- Selecciona --</option>' + state.materias.map(m => `<option value="${m.id}">${m.nombre}</option>`).join('');
+  // Populate horas
+  const hi = document.getElementById('bHoraInicio');
+  const hf = document.getElementById('bHoraFin');
+  hi.innerHTML = HORAS.map(h => `<option value="${h}" ${h===bAt.hora?'selected':''}>${h}</option>`).join('');
+  hf.innerHTML = HORAS.map(h => `<option value="${h}">${h}</option>`).join('');
+  const hiIdx = HORAS.indexOf(bAt.hora);
+  hf.selectedIndex = Math.min(hiIdx + 1, HORAS.length - 1);
+  document.getElementById('bDia').value = bAt.dia;
+  openModal('modalBloque');
+}
+
+function guardarBloque() {
+  const matId = parseInt(document.getElementById('bMateria').value);
+  if (!matId) { toast('Selecciona una materia', 'error'); return; }
+  const dia = parseInt(document.getElementById('bDia').value);
+  const horaInicio = document.getElementById('bHoraInicio').value;
+  const horaFin = document.getElementById('bHoraFin').value;
+  if (horaFin <= horaInicio) { toast('La hora fin debe ser mayor', 'error'); return; }
+  state.bloques.push({ id: uid(), materiaId: matId, dia, horaInicio, horaFin });
+  saveState();
+  closeModal('modalBloque');
+  renderHorario();
+  toast('Clase agregada', 'success');
+}
+
+function eliminarBloque(id) {
+  if (!confirm('¿Eliminar esta clase del horario?')) return;
+  state.bloques = state.bloques.filter(b => b.id !== id);
+  saveState();
+  renderHorario();
+  toast('Clase eliminada', 'success');
+}
+
+// ─────────────────────── CALENDARIO ───────────────────────
+let calYear, calMonth;
+let editingEventoId = null;
+{ const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth(); }
+
+function renderCalendario() {
+  const dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('calMonthTitle').textContent = `${meses[calMonth]} ${calYear}`;
+  const grid = document.getElementById('calGrid');
+  let html = dias.map(d => `<div class="cal-head">${d}</div>`).join('');
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const last = new Date(calYear, calMonth + 1, 0).getDate();
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+
+  // Pad
+  for (let i = 0; i < first; i++) {
+    const d = new Date(calYear, calMonth, -(first - i - 1));
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${d.getDate()}</div></div>`;
+  }
+  for (let d = 1; d <= last; d++) {
+    const fecha = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayDate = new Date(calYear, calMonth, d);
+    const isToday = dayDate.getTime() === hoy.getTime();
+    const evs = state.eventos.filter(e => e.fecha === fecha);
+    const evHTML = evs.map(e => {
+      const clr = { examen: 'color: var(--red)', tarea: 'color: var(--yellow)', quizz: 'color: var(--accent2)', otro: 'color: var(--green)' }[e.tipo] || '';
+      return `<div class="cal-event" style="background:var(--bg3);${clr}" onclick="event.stopPropagation();abrirEvento(${e.id})">${e.titulo}</div>`;
+    }).join('');
+    html += `<div class="cal-day${isToday?' today':''}" onclick="openNewEventoFecha('${fecha}')"><div class="cal-day-num">${d}</div>${evHTML}</div>`;
+  }
+  // Trailing
+  const trailing = 7 - ((first + last) % 7 || 7);
+  for (let i = 1; i <= trailing; i++) html += `<div class="cal-day other-month"><div class="cal-day-num">${i}</div></div>`;
+  grid.innerHTML = html;
+}
+
+function cambiarMes(dir) { calMonth += dir; if (calMonth > 11) { calMonth = 0; calYear++; } else if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendario(); }
+function irHoy() { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); renderCalendario(); }
+
+function openNewEvento() { openNewEventoFecha(''); }
+function openNewEventoFecha(fecha) {
+  editingEventoId = null;
+  document.getElementById('modalEventoTitle').textContent = 'Nuevo Evento';
+  document.getElementById('eTitulo').value = '';
+  document.getElementById('eFecha').value = fecha || new Date().toISOString().slice(0,10);
+  document.getElementById('eTipo').value = 'examen';
+  document.getElementById('eNotas').value = '';
+  document.getElementById('btnEliminarEvento').style.display = 'none';
+  poblarMateriaSelect('eMateria');
+  openModal('modalEvento');
+}
+
+function abrirEvento(id) {
+  const e = state.eventos.find(x => x.id === id);
+  if (!e) return;
+  editingEventoId = id;
+  document.getElementById('modalEventoTitle').textContent = 'Editar Evento';
+  document.getElementById('eTitulo').value = e.titulo;
+  document.getElementById('eFecha').value = e.fecha;
+  document.getElementById('eTipo').value = e.tipo;
+  document.getElementById('eNotas').value = e.notas || '';
+  document.getElementById('btnEliminarEvento').style.display = '';
+  poblarMateriaSelect('eMateria', e.materiaId);
+  openModal('modalEvento');
+}
+
+function poblarMateriaSelect(selId, val) {
+  const sel = document.getElementById(selId);
+  sel.innerHTML = '<option value="">-- Ninguna --</option>' + state.materias.map(m => `<option value="${m.id}" ${m.id==val?'selected':''}>${m.nombre}</option>`).join('');
+}
+
+function guardarEvento() {
+  const titulo = document.getElementById('eTitulo').value.trim();
+  if (!titulo) { toast('El título es obligatorio', 'error'); return; }
+  const mId = parseInt(document.getElementById('eMateria').value) || null;
+  const mName = mId ? (state.materias.find(m => m.id === mId) || {}).nombre : null;
+  const ev = { titulo, fecha: document.getElementById('eFecha').value, tipo: document.getElementById('eTipo').value, notas: document.getElementById('eNotas').value.trim(), materiaId: mId, materiaName: mName };
+  if (editingEventoId !== null) {
+    const idx = state.eventos.findIndex(e => e.id === editingEventoId);
+    if (idx >= 0) state.eventos[idx] = { ...state.eventos[idx], ...ev };
+  } else {
+    state.eventos.push({ id: uid(), ...ev });
+  }
+  saveState();
+  closeModal('modalEvento');
+  renderCalendario();
+  toast('Evento guardado', 'success');
+}
+
+function eliminarEventoActual() {
+  if (!confirm('¿Eliminar este evento?')) return;
+  state.eventos = state.eventos.filter(e => e.id !== editingEventoId);
+  saveState();
+  closeModal('modalEvento');
+  renderCalendario();
+  toast('Evento eliminado', 'success');
+}
+
+// ─────────────────────── PERFIL ───────────────────────
+function openPerfil() {
+  const p = state.perfil;
+  document.getElementById('pNombre').value = p.nombre;
+  document.getElementById('pEmail').value = p.email;
+  document.getElementById('pMin').value = p.min;
+  document.getElementById('pMax').value = p.max;
+  document.getElementById('pAprobacion').value = p.aprobacion;
+  openModal('modalPerfil');
+}
+
+function guardarPerfil() {
+  state.perfil.nombre = document.getElementById('pNombre').value.trim() || 'Estudiante';
+  state.perfil.email = document.getElementById('pEmail').value.trim() || 'mi@correo.com';
+  state.perfil.min = parseFloat(document.getElementById('pMin').value) || 0;
+  state.perfil.max = parseFloat(document.getElementById('pMax').value) || 5;
+  state.perfil.aprobacion = parseFloat(document.getElementById('pAprobacion').value) || 3;
+  saveState();
+  updateUserUI();
+  closeModal('modalPerfil');
+  toast('Perfil actualizado', 'success');
+}
+
+function updateUserUI() {
+  const p = state.perfil;
+  document.getElementById('userName').textContent = p.nombre;
+  document.getElementById('userEmailDisplay').textContent = p.email;
+  document.getElementById('userAvatar').textContent = p.nombre[0].toUpperCase();
+}
+
+function borrarTodo() {
+  if (!confirm('¿Borrar TODOS los datos? Esta acción no se puede deshacer.')) return;
+  localStorage.removeItem('cnpef_pro');
+  location.reload();
+}
+
+// ─────────────────────── MODALES ───────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ─────────────────────── SIDEBAR ───────────────────────
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); }
+
+// ─────────────────────── TOAST ───────────────────────
+let toastTimer;
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); }, 2500);
+}
+
+// ─────────────────────── INIT ───────────────────────
+updateUserUI();
+renderDashboard();
+</script>
+</body>
+</html>
